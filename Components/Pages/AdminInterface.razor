@@ -1,0 +1,87 @@
+@rendermode InteractiveServer
+
+<h1>kérdések</h1>
+<table>
+    <thead>
+        <tr>
+            <td>id</td>
+            <td>szoveg</td>
+            <td>helyes_valasz</td>
+            <td>rossz_valasz_1</td>
+            <td>rossz_valasz_2</td>
+            <td>rossz_valasz_3</td>
+            <td>nehezsegi_szint</td>
+            <td>kepurl</td>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(Kerdes kerdes in kerdessorcopy)
+        {
+            <tr>
+                <td>
+                    <p>@kerdes.id</p>
+                </td>
+                <td>
+                    <textarea @bind="kerdes.szoveg" @bind:after="(() => addToBuffer(kerdes))">@kerdes.szoveg</textarea>
+                </td>
+                <td>
+                    <textarea @bind="kerdes.valaszok[0]" @bind:event="oninput" @bind:after="(() => addToBuffer(kerdes))">@kerdes.valaszok[0]</textarea>
+                </td>
+                <td>
+                    <textarea  @bind="kerdes.valaszok[1]" @bind:event="oninput" @bind:after="(() => addToBuffer(kerdes))">@kerdes.valaszok[1]</textarea>
+                </td>
+                <td>
+                    <textarea  @bind="kerdes.valaszok[2]" @bind:event="oninput" @bind:after="(() => addToBuffer(kerdes))">@kerdes.valaszok[2]</textarea>
+                </td>
+                <td>
+                    <textarea  @bind="kerdes.valaszok[3]" @bind:event="oninput" @bind:after="(() => addToBuffer(kerdes))">@kerdes.valaszok[3]</textarea>
+                </td>
+                <td>
+                    <textarea  @bind="kerdes.nehezseg" @bind:event="oninput" @bind:after="(() => addToBuffer(kerdes))">@kerdes.nehezseg</textarea>
+                </td>
+                <td>
+                    <textarea  @bind="kerdes.kepforras" @bind:event="oninput" @bind:after="(() => addToBuffer(kerdes))">@kerdes.kepforras</textarea>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<button>Save</button>
+
+
+@code {
+    List<Kerdes> kerdessor = [];
+    List<Kerdes> kerdessorcopy = [];
+    List<Kerdes> kerdessorBuffer = [];
+    List<RanglistaRekord> ranglista = [];
+    protected override async Task OnInitializedAsync()
+    {
+        (kerdessor, ranglista, string error) = await DbController.FetchData();
+        kerdessorcopy = new List<Kerdes>(kerdessor);
+        foreach(Kerdes kerdes in kerdessorcopy)
+        {
+            Console.WriteLine(kerdes.valaszok[0]);
+        }
+    }
+
+    void addToBuffer(Kerdes kerdes)
+    {
+        if(!kerdessorBuffer.Contains(kerdes))
+        {
+            Console.WriteLine($"Added to buffer: {kerdes.valaszok[0]}");
+            kerdessorBuffer.Add(kerdes);
+            Console.WriteLine(kerdessorBuffer.Count);
+        } 
+        else
+        {
+            kerdessorBuffer[kerdessorBuffer.IndexOf(kerdes)] = kerdes;
+            Console.WriteLine($"Changed in buffer: {kerdessorBuffer[kerdessorBuffer.IndexOf(kerdes)].valaszok[0]}");
+            Console.WriteLine(kerdessorBuffer.Count);
+        }
+    }
+    void save()
+    {
+
+    }
+}

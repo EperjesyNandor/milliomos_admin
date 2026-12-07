@@ -1,0 +1,41 @@
+@rendermode InteractiveServer
+
+<label>
+    Username:
+    <input @bind="username" @bind:event="oninput" type="text">
+</label>
+<br>
+<label>
+    Password:
+    <input @bind="password" @bind:event="oninput" type="text">
+</label>
+<br>
+<button @onclick="SendLoginRequest">Login</button>
+
+@if(!string.IsNullOrEmpty(errorMessage))
+{
+    <p>@errorMessage</p>
+}
+
+@if(loading)
+{
+    <p>loading...</p>
+}
+
+@code {
+    [Parameter]
+    public EventCallback<bool> OnDataSent { get; set; }
+    string username = "";
+    string password = "";
+    string errorMessage = "";
+
+    bool loading = false;
+
+    async Task SendLoginRequest()
+    {
+        loading = true;
+        (bool correctLogin, errorMessage) = await DbController.Login(username, password);
+        if(correctLogin) await OnDataSent.InvokeAsync();
+        loading = false;
+    }
+}

@@ -1,0 +1,19 @@
+﻿@page "/"
+@rendermode InteractiveServer
+
+@if(inLoginProcess)
+{
+    <Login OnDataSent="showAdminInterface"></Login>
+} 
+else
+{
+    <AdminInterface></AdminInterface>
+}
+
+@code {
+    bool inLoginProcess = true;
+    void showAdminInterface()
+    {
+        inLoginProcess = false;
+    }
+}
