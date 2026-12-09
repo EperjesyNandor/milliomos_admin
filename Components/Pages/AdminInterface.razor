@@ -4,6 +4,7 @@
 <table>
     <thead>
         <tr>
+            <td></td>
             <td>id</td>
             <td>szoveg</td>
             <td>helyes_valasz</td>
@@ -18,70 +19,133 @@
         @foreach(Kerdes kerdes in kerdessorcopy)
         {
             <tr>
+                <td><button @onclick="(() => deleteRow(kerdes))">X</button></td>
                 <td>
                     <p>@kerdes.id</p>
                 </td>
                 <td>
-                    <textarea @bind="kerdes.szoveg" @bind:after="(() => addToBuffer(kerdes))">@kerdes.szoveg</textarea>
+                    <textarea @bind="kerdes.szoveg" @bind:after="(() => addRowToBuffer(kerdes))">@kerdes.szoveg</textarea>
                 </td>
                 <td>
-                    <textarea @bind="kerdes.valaszok[0]" @bind:event="oninput" @bind:after="(() => addToBuffer(kerdes))">@kerdes.valaszok[0]</textarea>
+                    <textarea @bind="kerdes.valaszok[0]" @bind:event="oninput" @bind:after="(() => addRowToBuffer(kerdes))">@kerdes.valaszok[0]</textarea>
                 </td>
                 <td>
-                    <textarea  @bind="kerdes.valaszok[1]" @bind:event="oninput" @bind:after="(() => addToBuffer(kerdes))">@kerdes.valaszok[1]</textarea>
+                    <textarea  @bind="kerdes.valaszok[1]" @bind:event="oninput" @bind:after="(() => addRowToBuffer(kerdes))">@kerdes.valaszok[1]</textarea>
                 </td>
                 <td>
-                    <textarea  @bind="kerdes.valaszok[2]" @bind:event="oninput" @bind:after="(() => addToBuffer(kerdes))">@kerdes.valaszok[2]</textarea>
+                    <textarea  @bind="kerdes.valaszok[2]" @bind:event="oninput" @bind:after="(() => addRowToBuffer(kerdes))">@kerdes.valaszok[2]</textarea>
                 </td>
                 <td>
-                    <textarea  @bind="kerdes.valaszok[3]" @bind:event="oninput" @bind:after="(() => addToBuffer(kerdes))">@kerdes.valaszok[3]</textarea>
+                    <textarea  @bind="kerdes.valaszok[3]" @bind:event="oninput" @bind:after="(() => addRowToBuffer(kerdes))">@kerdes.valaszok[3]</textarea>
                 </td>
                 <td>
-                    <textarea  @bind="kerdes.nehezseg" @bind:event="oninput" @bind:after="(() => addToBuffer(kerdes))">@kerdes.nehezseg</textarea>
+                    <input @bind="kerdes.nehezseg" @bind:event="oninput" @bind:after="(() => addRowToBuffer(kerdes))" type="number"/>
                 </td>
                 <td>
-                    <textarea  @bind="kerdes.kepforras" @bind:event="oninput" @bind:after="(() => addToBuffer(kerdes))">@kerdes.kepforras</textarea>
+                    <textarea  @bind="kerdes.kepforras" @bind:event="oninput" @bind:after="(() => addRowToBuffer(kerdes))">@kerdes.kepforras</textarea>
                 </td>
             </tr>
         }
+        <tr><button @onclick="newRow">new row</button></tr>
     </tbody>
 </table>
 
-<button>Save</button>
-
+<button @onclick="save">Save</button>
 
 @code {
+    [Parameter]
+    public EventCallback<string> errorModalText { get; set; }
     List<Kerdes> kerdessor = [];
     List<Kerdes> kerdessorcopy = [];
-    List<Kerdes> kerdessorBuffer = [];
+    (List<Kerdes> newRows, List<Kerdes> deletedRows, List<Kerdes> changedRows) data = new (new List<Kerdes>(), new List<Kerdes>(), new List<Kerdes>());
+
     List<RanglistaRekord> ranglista = [];
     protected override async Task OnInitializedAsync()
     {
-        (kerdessor, ranglista, string error) = await DbController.FetchData();
-        kerdessorcopy = new List<Kerdes>(kerdessor);
-        foreach(Kerdes kerdes in kerdessorcopy)
-        {
-            Console.WriteLine(kerdes.valaszok[0]);
-        }
+        await init();
     }
 
-    void addToBuffer(Kerdes kerdes)
+    async Task init()
     {
-        if(!kerdessorBuffer.Contains(kerdes))
+        kerdessorcopy.Clear();
+        (kerdessor, ranglista, string error) = await DbController.FetchData();
+        kerdessorcopy = new List<Kerdes>(kerdessor);
+    }
+
+    void showErrorModal(string text)
+    {
+        errorModalText.InvokeAsync(text);
+    }
+
+    void newRow()
+    {
+        Kerdes newKerdes = new();
+        kerdessorcopy.Add(newKerdes);
+        data.newRows.Add(newKerdes);
+    }
+
+    void deleteRow(Kerdes kerdes)
+    {
+        if(kerdes.id != -1)
         {
-            Console.WriteLine($"Added to buffer: {kerdes.valaszok[0]}");
-            kerdessorBuffer.Add(kerdes);
-            Console.WriteLine(kerdessorBuffer.Count);
+            data.deletedRows.Add(kerdes);
+        }        
+        if(data.newRows.Contains(kerdes))
+        {
+            data.newRows.Remove(kerdes);
+        }
+        if(data.changedRows.Contains(kerdes))
+        {
+            data.changedRows.Remove(kerdes);
+        }
+        kerdessorcopy.Remove(kerdes);
+    } 
+    void addRowToBuffer(Kerdes kerdes)
+    {
+        if(!data.changedRows.Contains(kerdes))
+        {
+            data.changedRows.Add(kerdes);
         } 
         else
         {
-            kerdessorBuffer[kerdessorBuffer.IndexOf(kerdes)] = kerdes;
-            Console.WriteLine($"Changed in buffer: {kerdessorBuffer[kerdessorBuffer.IndexOf(kerdes)].valaszok[0]}");
-            Console.WriteLine(kerdessorBuffer.Count);
+            data.changedRows[data.changedRows.IndexOf(kerdes)] = kerdes;
         }
     }
-    void save()
-    {
 
+    async Task save()
+    {
+        data.newRows = kerdessorcopy.Where(s => s.id == -1).ToList();
+        foreach(Kerdes kerdes in data.newRows)
+        {
+            if(
+                string.IsNullOrWhiteSpace(kerdes.szoveg) || 
+                string.IsNullOrWhiteSpace(kerdes.valaszok[0]) || 
+                string.IsNullOrWhiteSpace(kerdes.valaszok[1]) || 
+                string.IsNullOrWhiteSpace(kerdes.valaszok[2]) || 
+                string.IsNullOrWhiteSpace(kerdes.valaszok[3]) ||
+                kerdes.nehezseg == 0
+            )
+            {
+                showErrorModal("Field cannot be empty!");
+                return;
+            }
+        }  
+        foreach(Kerdes kerdes in data.changedRows)
+        {
+            if(
+                string.IsNullOrWhiteSpace(kerdes.szoveg) || 
+                string.IsNullOrWhiteSpace(kerdes.valaszok[0]) || 
+                string.IsNullOrWhiteSpace(kerdes.valaszok[1]) || 
+                string.IsNullOrWhiteSpace(kerdes.valaszok[2]) || 
+                string.IsNullOrWhiteSpace(kerdes.valaszok[3]) ||
+                kerdes.nehezseg == 0
+            )
+            {
+                showErrorModal("Field cannot be empty!");
+                return;
+            }
+        }  
+        await DbController.UpdateData(data);
+        await init();
     }
 }

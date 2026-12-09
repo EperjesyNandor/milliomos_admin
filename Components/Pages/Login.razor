@@ -24,7 +24,9 @@
 
 @code {
     [Parameter]
-    public EventCallback<bool> OnDataSent { get; set; }
+    public EventCallback OnDataSent { get; set; }
+    [Parameter]
+    public EventCallback<string> errorModalText { get; set; }
     string username = "";
     string password = "";
     string errorMessage = "";

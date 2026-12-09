@@ -46,6 +46,7 @@ public static class DbController
             }
             await conn1.CloseAsync();
 
+            return (kerdessor, ranglista, "");
             await using var conn2 = new MySqlConnection(connectionString);
             await conn2.OpenAsync();
             using var command2 = new MySqlCommand($"SELECT * from ranglista", conn2);
@@ -56,10 +57,36 @@ public static class DbController
                 ranglista.Add(new RanglistaRekord(reader.GetString(0), reader.GetInt32(1), reader.GetInt32(2)));
             }
             await conn2.CloseAsync();
-            return (kerdessor, ranglista, "");
         }
         catch(Exception e) {
             return ([], [], e.Message);
+        } 
+    }
+
+    public static async Task UpdateData((List<Kerdes> newRows, List<Kerdes> deletedRows, List<Kerdes> changedRows) data) {
+        string connectionString = $"Server={server};User ID={DBusername};Password={DBpassword};Database={database}";
+        try {
+            await using var conn1 = new MySqlConnection(connectionString);
+            await conn1.OpenAsync();
+            string comm = "";
+
+            foreach(Kerdes kerdes in data.deletedRows) {
+                comm += $"DELETE FROM kerdesek WHERE id={kerdes.id};";
+            }
+
+            foreach(Kerdes kerdes in data.changedRows) {
+                comm += $"UPDATE `kerdesek` SET `szoveg`='{kerdes.szoveg}',`helyes_valasz`='{kerdes.valaszok[0]}',`rossz_valasz_1`='{kerdes.valaszok[1]}',`rossz_valasz_2`='{kerdes.valaszok[2]}',`rossz_valasz_3`='{kerdes.valaszok[3]}',`nehezsegi_szint`={kerdes.nehezseg},`kepurl`='{kerdes.kepforras}' WHERE id={kerdes.id};";
+            }
+
+            foreach(Kerdes kerdes in data.newRows) {
+                comm += $"INSERT INTO `kerdesek`(`szoveg`, `helyes_valasz`, `rossz_valasz_1`, `rossz_valasz_2`, `rossz_valasz_3`, `nehezsegi_szint`, `kepurl`) VALUES ('{kerdes.szoveg}','{kerdes.valaszok[0]}','{kerdes.valaszok[1]}','{kerdes.valaszok[2]}','{kerdes.valaszok[3]}',{kerdes.nehezseg},'{kerdes.kepforras}')";
+            }
+
+            using var command = new MySqlCommand(comm, conn1);
+            await using var reader = await command.ExecuteReaderAsync();
+        }
+        catch(Exception e) {
+            System.Console.WriteLine(e.Message);
         } 
     }
 }

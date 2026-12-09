@@ -1,10 +1,10 @@
  public partial class Kerdes
 {
-    public string szoveg;
+    public string szoveg = "";
     public string[] valaszok = new string[4];
     public int nehezseg;
-    public int id;
-    public string kepforras;
+    public int id = 0;
+    public string kepforras = "";
 
     public Kerdes(int id, string sz, string helyesvalasz, string rosszvalasz1, string rosszvalasz2, string rosszvalasz3, int n, string forras)
     {
@@ -16,6 +16,10 @@
         this.valaszok[3] = rosszvalasz3;
         this.nehezseg = n;
         this.kepforras = forras;
+    }
+
+    public Kerdes() {
+        this.id = -1;
     }
 }
 

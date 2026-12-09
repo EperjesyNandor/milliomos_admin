@@ -40,4 +40,5 @@ C:\Users\Eperjesy Nandor\OneDrive - Biatorbágyi Innovatív Technikum és Gimná
 C:\Users\Eperjesy Nandor\OneDrive - Biatorbágyi Innovatív Technikum és Gimnázium\school\coding\12I\Asztali\milliomos_admin\obj\Debug\net10.0\milliomos_admin.csproj.AssemblyReference.cache
 C:\Users\Eperjesy Nandor\OneDrive - Biatorbágyi Innovatív Technikum és Gimnázium\school\coding\12I\Asztali\milliomos_admin\obj\Debug\net10.0\milliomo.8C6CBE9F.Up2Date
 C:\Users\Eperjesy Nandor\OneDrive - Biatorbágyi Innovatív Technikum és Gimnázium\school\coding\12I\Asztali\milliomos_admin\bin\Debug\net10.0\MySqlConnector.dll
-C:\Users\Eperjesy Nandor\OneDrive - Biatorbágyi Innovatív Technikum és Gimnázium\school\coding\12I\Asztali\milliomos_admin\obj\Debug\net10.0\compressed\xdxt35zq3h-{0}-clu5hpc036-clu5hpc036.gz
+C:\Users\Eperjesy Nandor\OneDrive - Biatorbágyi Innovatív Technikum és Gimnázium\school\coding\12I\Asztali\milliomos_admin\obj\Debug\net10.0\milliomos_admin.sourcelink.json
+C:\Users\Eperjesy Nandor\OneDrive - Biatorbágyi Innovatív Technikum és Gimnázium\school\coding\12I\Asztali\milliomos_admin\obj\Debug\net10.0\compressed\xdxt35zq3h-{0}-6stgbmnfgw-6stgbmnfgw.gz

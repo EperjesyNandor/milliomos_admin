@@ -3,17 +3,35 @@
 
 @if(inLoginProcess)
 {
-    <Login OnDataSent="showAdminInterface"></Login>
+    <Login OnDataSent="showAdminInterface" errorModalText="showErrorModal"></Login>
 } 
 else
 {
-    <AdminInterface></AdminInterface>
+    <AdminInterface errorModalText="showErrorModal"></AdminInterface>
+}
+
+@if(!string.IsNullOrEmpty(errorModalText))
+{
+    <modal>
+        <p>@errorModalText</p>
+        <button @onclick="hideErrorModal">okay</button>
+    </modal>
 }
 
 @code {
     bool inLoginProcess = true;
+    string errorModalText = "";
     void showAdminInterface()
     {
         inLoginProcess = false;
+    }
+    void showErrorModal(string text)
+    {
+        errorModalText = text;
+    } 
+
+    void hideErrorModal()
+    {
+        errorModalText = "";
     }
 }

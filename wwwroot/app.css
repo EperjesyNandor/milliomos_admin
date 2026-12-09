@@ -2,6 +2,11 @@ html, body, input {
     font-family: "Comic Sans MS", "Comic Sans", cursive;
 }
 
+table, td {
+    border: 2px solid black;
+    border-collapse: collapse;
+}
+
 input {
     resize: both;
 }

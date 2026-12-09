@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("milliomos_admin")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+20949322dd846a369bb276b5c4b27b1fda69b918")]
 [assembly: System.Reflection.AssemblyProductAttribute("milliomos_admin")]
 [assembly: System.Reflection.AssemblyTitleAttribute("milliomos_admin")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
