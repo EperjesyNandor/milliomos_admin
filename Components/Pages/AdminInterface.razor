@@ -58,8 +58,6 @@
     List<Kerdes> kerdessor = [];
     List<Kerdes> kerdessorcopy = [];
     (List<Kerdes> newRows, List<Kerdes> deletedRows, List<Kerdes> changedRows) data = new (new List<Kerdes>(), new List<Kerdes>(), new List<Kerdes>());
-
-    List<RanglistaRekord> ranglista = [];
     protected override async Task OnInitializedAsync()
     {
         await init();
@@ -68,7 +66,7 @@
     async Task init()
     {
         kerdessorcopy.Clear();
-        (kerdessor, ranglista, string error) = await DbController.FetchData();
+        (kerdessor, string error) = await DbController.FetchData();
         kerdessorcopy = new List<Kerdes>(kerdessor);
     }
 
