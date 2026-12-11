@@ -1,0 +1,145 @@
+.admin-page[b-e30izp3sqa] {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: clamp(1rem, 3vw, 2rem);
+}
+
+.admin-window[b-e30izp3sqa] {
+    width: min(100%, 96rem);
+    margin-inline: auto;
+}
+
+.admin-body[b-e30izp3sqa] {
+    padding: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.table-scroll[b-e30izp3sqa] {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid #9aa8b5;
+}
+
+.admin-table[b-e30izp3sqa] {
+    width: 100%;
+    min-width: 121.5rem;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.actions-column[b-e30izp3sqa] {
+    width: 4rem;
+}
+
+.id-column[b-e30izp3sqa] {
+    width: 3rem;
+}
+
+.question-column[b-e30izp3sqa] {
+    width: 22rem;
+}
+
+.answer-column[b-e30izp3sqa] {
+    width: 16rem;
+}
+
+.difficulty-column[b-e30izp3sqa] {
+    width: 8rem;
+}
+
+.image-column[b-e30izp3sqa] {
+    width: 20rem;
+}
+
+.admin-table th[b-e30izp3sqa],
+.admin-table td[b-e30izp3sqa] {
+    border: 1px solid #9aa8b5;
+    padding: 0.4rem;
+    overflow: visible;
+    text-align: left;
+    text-overflow: clip;
+    vertical-align: top;
+    white-space: normal;
+}
+
+.admin-table th[b-e30izp3sqa] {
+    background: linear-gradient(#f8fbfd, #dce8f1);
+    overflow-wrap: anywhere;
+}
+
+.admin-table th:first-child[b-e30izp3sqa],
+.admin-table td:first-child[b-e30izp3sqa],
+.admin-table th:nth-child(2)[b-e30izp3sqa],
+.admin-table td:nth-child(2)[b-e30izp3sqa] {
+    text-align: center;
+}
+
+.admin-table td:first-child[b-e30izp3sqa] {
+    vertical-align: middle;
+}
+
+.admin-table tbody tr:nth-child(even)[b-e30izp3sqa] {
+    background: #f1f6fa;
+}
+
+.admin-table textarea[b-e30izp3sqa] {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    min-height: 4rem;
+    resize: vertical;
+}
+
+.admin-table input[type="number"][b-e30izp3sqa] {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+}
+
+.delete-button[b-e30izp3sqa] {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    min-width: 2rem;
+    place-items: center;
+    margin-inline: auto;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.delete-icon[b-e30izp3sqa] {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+}
+
+.admin-actions[b-e30izp3sqa] {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.admin-actions button[b-e30izp3sqa] {
+    min-height: 2.5rem;
+    padding-inline: 1rem;
+}
+
+@media (max-width: 32rem) {
+    .admin-page[b-e30izp3sqa] {
+        padding: 0.75rem;
+    }
+
+    .admin-body[b-e30izp3sqa] {
+        padding: 0.75rem;
+    }
+
+    .admin-actions[b-e30izp3sqa] {
+        flex-wrap: wrap;
+    }
+}

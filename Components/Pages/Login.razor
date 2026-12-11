@@ -1,26 +1,35 @@
 @rendermode InteractiveServer
 
-<label>
-    Username:
-    <input @bind="username" @bind:event="oninput" type="text">
-</label>
-<br>
-<label>
-    Password:
-    <input @bind="password" @bind:event="oninput" type="text">
-</label>
-<br>
-<button @onclick="SendLoginRequest">Login</button>
+<main class="login-page">
+    <section class="window login-window" aria-label="Login">
+        <div class="title-bar">
+            <div class="title-bar-text">Milliomos - Admin Panel</div>
+        </div>
+        <div class="window-body">
+            <label class="login-field">
+                <span>Username:</span>
+                <input @bind="username" @bind:event="oninput" @onkeydown="HandleUsernameKeyDown" type="text">
+            </label>
+            <label class="login-field">
+                <span>Password:</span>
+                <input @bind="password" @bind:event="oninput" @onkeydown="HandlePasswordKeyDown" @ref="passwordInput" type="password">
+            </label>
+            <div class="login-actions">
+                <button @onclick="SendLoginRequest">Login</button>
+            </div>
 
-@if(!string.IsNullOrEmpty(errorMessage))
-{
-    <p>@errorMessage</p>
-}
+            @if(!string.IsNullOrEmpty(errorMessage))
+            {
+                <p class="login-message" role="alert">@errorMessage</p>
+            }
 
-@if(loading)
-{
-    <p>loading...</p>
-}
+            @if(loading)
+            {
+                <p class="login-message" aria-live="polite">loading...</p>
+            }
+        </div>
+    </section>
+</main>
 
 @code {
     [Parameter]
@@ -30,8 +39,25 @@
     string username = "";
     string password = "";
     string errorMessage = "";
+    ElementReference passwordInput;
 
     bool loading = false;
+
+    async Task HandleUsernameKeyDown(KeyboardEventArgs args)
+    {
+        if (args.Key == "Enter")
+        {
+            await passwordInput.FocusAsync();
+        }
+    }
+
+    async Task HandlePasswordKeyDown(KeyboardEventArgs args)
+    {
+        if (args.Key == "Enter")
+        {
+            await SendLoginRequest();
+        }
+    }
 
     async Task SendLoginRequest()
     {

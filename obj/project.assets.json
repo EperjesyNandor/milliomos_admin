@@ -88,31 +88,25 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Eperjesy Nandor\\.nuget\\packages\\": {},
-    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
+    "/home/dominik/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Eperjesy Nandor\\OneDrive - Biatorbágyi Innovatív Technikum és Gimnázium\\school\\coding\\12I\\Asztali\\milliomos_admin\\milliomos_admin.csproj",
+      "projectUniqueName": "/home/dominik/Documents/School/C#/MilliomosApp/milliomos_admin/milliomos_admin.csproj",
       "projectName": "milliomos_admin",
-      "projectPath": "C:\\Users\\Eperjesy Nandor\\OneDrive - Biatorbágyi Innovatív Technikum és Gimnázium\\school\\coding\\12I\\Asztali\\milliomos_admin\\milliomos_admin.csproj",
-      "packagesPath": "C:\\Users\\Eperjesy Nandor\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Eperjesy Nandor\\OneDrive - Biatorbágyi Innovatív Technikum és Gimnázium\\school\\coding\\12I\\Asztali\\milliomos_admin\\obj\\",
+      "projectPath": "/home/dominik/Documents/School/C#/MilliomosApp/milliomos_admin/milliomos_admin.csproj",
+      "packagesPath": "/home/dominik/.nuget/packages/",
+      "outputPath": "/home/dominik/Documents/School/C#/MilliomosApp/milliomos_admin/obj/",
       "projectStyle": "PackageReference",
-      "fallbackFolders": [
-        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-      ],
       "configFilePaths": [
-        "C:\\Users\\Eperjesy Nandor\\AppData\\Roaming\\NuGet\\NuGet.Config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        "/home/dominik/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
       ],
       "sources": {
-        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+        "/usr/share/dotnet/library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -169,7 +163,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.401/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.AspNetCore": "(,10.0.32767]",
           "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",
