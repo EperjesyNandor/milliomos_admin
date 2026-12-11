@@ -1,0 +1,145 @@
+.admin-page {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: clamp(1rem, 3vw, 2rem);
+}
+
+.admin-window {
+    width: min(100%, 96rem);
+    margin-inline: auto;
+}
+
+.admin-body {
+    padding: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid #9aa8b5;
+}
+
+.admin-table {
+    width: 100%;
+    min-width: 121.5rem;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.actions-column {
+    width: 4rem;
+}
+
+.id-column {
+    width: 3rem;
+}
+
+.question-column {
+    width: 22rem;
+}
+
+.answer-column {
+    width: 16rem;
+}
+
+.difficulty-column {
+    width: 8rem;
+}
+
+.image-column {
+    width: 20rem;
+}
+
+.admin-table th,
+.admin-table td {
+    border: 1px solid #9aa8b5;
+    padding: 0.4rem;
+    overflow: visible;
+    text-align: left;
+    text-overflow: clip;
+    vertical-align: top;
+    white-space: normal;
+}
+
+.admin-table th {
+    background: linear-gradient(#f8fbfd, #dce8f1);
+    overflow-wrap: anywhere;
+}
+
+.admin-table th:first-child,
+.admin-table td:first-child,
+.admin-table th:nth-child(2),
+.admin-table td:nth-child(2) {
+    text-align: center;
+}
+
+.admin-table td:first-child {
+    vertical-align: middle;
+}
+
+.admin-table tbody tr:nth-child(even) {
+    background: #f1f6fa;
+}
+
+.admin-table textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    min-height: 4rem;
+    resize: vertical;
+}
+
+.admin-table input[type="number"] {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+}
+
+.delete-button {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    min-width: 2rem;
+    place-items: center;
+    margin-inline: auto;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.delete-icon {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+}
+
+.admin-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.admin-actions button {
+    min-height: 2.5rem;
+    padding-inline: 1rem;
+}
+
+@media (max-width: 32rem) {
+    .admin-page {
+        padding: 0.75rem;
+    }
+
+    .admin-body {
+        padding: 0.75rem;
+    }
+
+    .admin-actions {
+        flex-wrap: wrap;
+    }
+}

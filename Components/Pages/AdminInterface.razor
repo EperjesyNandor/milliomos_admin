@@ -1,56 +1,82 @@
 @rendermode InteractiveServer
 
-<h1>kérdések</h1>
-<table>
-    <thead>
-        <tr>
-            <td></td>
-            <td>id</td>
-            <td>szoveg</td>
-            <td>helyes_valasz</td>
-            <td>rossz_valasz_1</td>
-            <td>rossz_valasz_2</td>
-            <td>rossz_valasz_3</td>
-            <td>nehezsegi_szint</td>
-            <td>kepurl</td>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach(Kerdes kerdes in kerdessorcopy)
-        {
-            <tr>
-                <td><button @onclick="(() => deleteRow(kerdes))">X</button></td>
-                <td>
-                    <p>@kerdes.id</p>
-                </td>
-                <td>
-                    <textarea @bind="kerdes.szoveg" @bind:after="(() => addRowToBuffer(kerdes))">@kerdes.szoveg</textarea>
-                </td>
-                <td>
-                    <textarea @bind="kerdes.valaszok[0]" @bind:event="oninput" @bind:after="(() => addRowToBuffer(kerdes))">@kerdes.valaszok[0]</textarea>
-                </td>
-                <td>
-                    <textarea  @bind="kerdes.valaszok[1]" @bind:event="oninput" @bind:after="(() => addRowToBuffer(kerdes))">@kerdes.valaszok[1]</textarea>
-                </td>
-                <td>
-                    <textarea  @bind="kerdes.valaszok[2]" @bind:event="oninput" @bind:after="(() => addRowToBuffer(kerdes))">@kerdes.valaszok[2]</textarea>
-                </td>
-                <td>
-                    <textarea  @bind="kerdes.valaszok[3]" @bind:event="oninput" @bind:after="(() => addRowToBuffer(kerdes))">@kerdes.valaszok[3]</textarea>
-                </td>
-                <td>
-                    <input @bind="kerdes.nehezseg" @bind:event="oninput" @bind:after="(() => addRowToBuffer(kerdes))" type="number"/>
-                </td>
-                <td>
-                    <textarea  @bind="kerdes.kepforras" @bind:event="oninput" @bind:after="(() => addRowToBuffer(kerdes))">@kerdes.kepforras</textarea>
-                </td>
-            </tr>
-        }
-        <tr><button @onclick="newRow">new row</button></tr>
-    </tbody>
-</table>
-
-<button @onclick="save">Save</button>
+<main class="admin-page">
+    <section class="window admin-window" aria-label="Admin Panel">
+        <div class="title-bar">
+            <div class="title-bar-text">Admin Panel</div>
+        </div>
+        <div class="window-body admin-body">
+            <div class="table-scroll" role="region" aria-label="Question records" tabindex="0">
+                <table class="admin-table">
+                    <colgroup>
+                        <col class="actions-column" />
+                        <col class="id-column" />
+                        <col class="question-column" />
+                        <col class="answer-column" />
+                        <col class="answer-column" />
+                        <col class="answer-column" />
+                        <col class="answer-column" />
+                        <col class="difficulty-column" />
+                        <col class="image-column" />
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th scope="col">Törlés</th>
+                            <th scope="col">ID</th>
+                            <th scope="col">Szöveg</th>
+                            <th scope="col">Helyes válasz</th>
+                            <th scope="col">Helytelen válasz 1</th>
+                            <th scope="col">Helytelen válasz 2</th>
+                            <th scope="col">Helytelen válasz 3</th>
+                            <th scope="col">Nehézségi szint</th>
+                            <th scope="col">Kép URL</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach(Kerdes kerdes in kerdessorcopy)
+                        {
+                            <tr>
+                                <td>
+                                    <button class="delete-button" aria-label="@($"Delete question {kerdes.id}")" @onclick="(() => deleteRow(kerdes))">
+                                        <svg class="delete-icon" viewBox="0 0 16 16" aria-hidden="true">
+                                            <path d="M3 4.5h10M6 4.5v-2h4v2m2 0-.6 9h-5.8l-.6-9m2.5 2v4m3-4v4" />
+                                        </svg>
+                                    </button>
+                                </td>
+                                <td>@kerdes.id</td>
+                                <td>
+                                    <textarea aria-label="Question text" @bind="kerdes.szoveg" @bind:after="(() => addRowToBuffer(kerdes))"></textarea>
+                                </td>
+                                <td>
+                                    <textarea aria-label="Correct answer" @bind="kerdes.valaszok[0]" @bind:event="oninput" @bind:after="(() => addRowToBuffer(kerdes))"></textarea>
+                                </td>
+                                <td>
+                                    <textarea aria-label="Incorrect answer 1" @bind="kerdes.valaszok[1]" @bind:event="oninput" @bind:after="(() => addRowToBuffer(kerdes))"></textarea>
+                                </td>
+                                <td>
+                                    <textarea aria-label="Incorrect answer 2" @bind="kerdes.valaszok[2]" @bind:event="oninput" @bind:after="(() => addRowToBuffer(kerdes))"></textarea>
+                                </td>
+                                <td>
+                                    <textarea aria-label="Incorrect answer 3" @bind="kerdes.valaszok[3]" @bind:event="oninput" @bind:after="(() => addRowToBuffer(kerdes))"></textarea>
+                                </td>
+                                <td>
+                                    <input aria-label="Difficulty level" @bind="kerdes.nehezseg" @bind:event="oninput" @bind:after="(() => addRowToBuffer(kerdes))" type="number" />
+                                </td>
+                                <td>
+                                    <textarea aria-label="Image URL" @bind="kerdes.kepforras" @bind:event="oninput" @bind:after="(() => addRowToBuffer(kerdes))"></textarea>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="admin-actions">
+                <button @onclick="newRow">New question</button>
+                <button @onclick="save">Save changes</button>
+            </div>
+        </div>
+    </section>
+</main>
 
 @code {
     [Parameter]
